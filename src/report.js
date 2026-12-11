@@ -139,7 +139,7 @@ export function toJSON(run, { summary = null } = {}) {
 
 // ---------- terminal ----------
 
-const useColor = () => process.stdout.isTTY && !process.env.NO_COLOR;
+const useColor = () => !process.env.NO_COLOR && (Boolean(process.env.FORCE_COLOR && process.env.FORCE_COLOR !== '0') || process.stdout.isTTY);
 const paint = (code) => (s) => (useColor() ? `\x1b[${code}m${s}\x1b[0m` : String(s));
 export const c = {
   dim: paint('2'), bold: paint('1'), red: paint('31'), yellow: paint('33'), green: paint('32'),
@@ -156,5 +156,7 @@ export function progressLine(evt) {
   if (evt.type === 'error') return `  ${c.red('✗')} ${watch.name} ${c.gray(`· ${result.error}`)}`;
   if (result.baseline) return `  ${c.cyan('○')} ${watch.name} ${c.gray('· baseline saved')}`;
   if (result.severity === 'none') return `  ${c.green('✓')} ${watch.name} ${c.gray('· no change')}`;
-  return `  ${sevColor(result.severity)('●')} ${watch.name} ${sevColor(result.severity)(`· ${LABEL[result.severity].toLowerCase()}`)} ${c.gray(`· ${result.reasons.join('; ')}`)}`;
+  const shown = result.reasons.slice(0, 3).join('; ');
+  const more = result.reasons.length > 3 ? ` +${result.reasons.length - 3} more` : '';
+  return `  ${sevColor(result.severity)('●')} ${watch.name} ${sevColor(result.severity)(`· ${LABEL[result.severity].toLowerCase()}`)} ${c.gray(`· ${shown}${more}`)}`;
 }

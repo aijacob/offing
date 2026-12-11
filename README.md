@@ -14,13 +14,19 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0E1A2B" alt="MIT license"></a>
 </p>
 
----
+<p align="center">
+  <img src="assets/screenshots/check.gif" alt="offing check running against four competitors: two high-level changes, six new pages, one unchanged page and one bot-check page reported honestly" width="860">
+</p>
 
 **offing** watches your competitors' websites and tells you when something that matters moves: a price goes up, a plan disappears, a Black Friday offer goes live, the headline gets rewritten, a TikTok pixel appears, or twelve new landing pages show up overnight.
 
 It runs as a **GitHub Action** on a schedule, a **CLI**, or a **Claude Code skill**. It has no dependencies, needs no server and no account, and keeps every snapshot in git so you get a full history of each competitor for free.
 
 > *In the offing*: visible on the horizon, about to happen.
+
+<p align="center">
+  <img src="assets/screenshots/how-it-works.png" alt="How offing works: fetch politely, clean out noise, read the marketing signals, compare with the last snapshot, grade and alert" width="100%">
+</p>
 
 ## What it catches
 
@@ -102,36 +108,17 @@ npx github:aijacob/offing check
 
 `peek` shows exactly what offing reads from a page (title, headline, CTAs, prices, offers, pixels, stack) so you can tune a watch before saving it:
 
-```
-https://acme.com/pricing HTTP 200
-
-title        Pricing | Acme
-h1           Analytics with an AI analyst built in
-CTAs         Book a demo | Start free trial | Contact sales
-prices       $29 / month, $59 / month
-offers       Black Friday: 40% off annual plans, ends soon
-pixels       Meta Pixel, Google Analytics 4, TikTok Pixel
-stack        WordPress
-text         212 lines, 1840 words
-```
+<p align="center">
+  <img src="assets/screenshots/peek.png" alt="offing peek output for a pricing page: title, description, headline, CTAs, prices, offers, tracking pixels and site stack" width="860">
+</p>
 
 ## The report
 
-Each run writes `.offing/REPORT.md`, grouped by competitor and sorted by importance:
+Each run writes `.offing/REPORT.md`, grouped by competitor and sorted by importance. Price changes come with the plan they belong to, and line-by-line copy changes sit in a collapsible diff underneath:
 
-> ### Acme pricing · High
-> _pricing changed; new offer or launch language; headline changed; tracking pixels changed_
->
-> | Was | Now | Where |
-> | --- | --- | --- |
-> | $49 / month | $59 / month | Pro · $59 / month |
->
-> - **Headline:** added "Analytics with an AI analyst built in"; removed "Analytics that pays for itself"
-> - **Offers and launches:** added "Black Friday: 40% off annual plans, ends soon"
-> - **Calls to action:** added "Try Pro free for 14 days"
-> - **Tracking pixels:** added "TikTok Pixel"
-
-Line-by-line copy changes sit in a collapsible diff underneath.
+<p align="center">
+  <img src="assets/screenshots/report.png" alt="An offing report: Acme pricing marked High, with a price table showing $49 to $59 per month for Pro, a new Black Friday offer, a rewritten headline, a new CTA, a TikTok pixel and a copy diff" width="760">
+</p>
 
 ### AI briefing (optional)
 
@@ -198,6 +185,10 @@ Selectors support tags, `#id`, `.class`, `[attr]`, `[attr=value]` (plus `^=`, `$
 | Anything else | `OFFING_WEBHOOK_URL` receives a JSON payload. Works with Zapier, Make and n8n, so you can route alerts to email, WhatsApp or a CRM |
 
 Alerts only fire for changes at or above `settings.notify_on`.
+
+<p align="center">
+  <img src="assets/screenshots/alert.png" alt="An offing alert in a team chat channel listing three competitor changes at Acme and Northwind with their levels" width="680">
+</p>
 
 ### Action inputs and outputs
 

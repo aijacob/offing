@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Terminal and Slack alerts show the top three reasons per change plus a count, instead of every reason.
+- Colored output honors `FORCE_COLOR`, so CI logs can keep colors.
+- README visuals: animated run, how-it-works diagram, peek, report and alert screenshots.
+
 ## 1.0.0 (2026-12-11)
 
 First release.

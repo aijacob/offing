@@ -12,7 +12,7 @@ function headline(list) {
 }
 
 export async function notifySlack(webhook, run, list, { summary, reportUrl } = {}) {
-  const lines = list.slice(0, 12).map((r) => `• *${r.competitor}* · <${r.url}|${r.name}> · _${r.severity}_: ${r.reasons.join('; ')}`);
+  const lines = list.slice(0, 12).map((r) => `• *${r.competitor}* · <${r.url}|${r.name}> · _${r.severity}_: ${r.reasons.slice(0, 3).join('; ')}${r.reasons.length > 3 ? ` +${r.reasons.length - 3} more` : ''}`);
   if (list.length > 12) lines.push(`• and ${list.length - 12} more`);
   const blocks = [
     { type: 'header', text: { type: 'plain_text', text: truncate(`offing: ${headline(list)}`, 150) } },
