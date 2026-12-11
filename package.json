@@ -1,6 +1,6 @@
 {
   "name": "offing",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "See what your competitors change, before your customers do. Watches pricing, headlines, offers, CTAs, tracking pixels and new pages, then reports what moved and why it matters.",
   "type": "module",
   "bin": { "offing": "bin/offing.js" },

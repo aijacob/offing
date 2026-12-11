@@ -88,7 +88,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: aijacob/offing@v1.0.0
+      - uses: aijacob/offing@v1.0.1
         with:
           anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}   # optional
           slack-webhook: ${{ secrets.OFFING_SLACK_WEBHOOK }}     # optional

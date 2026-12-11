@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.1 (2026-12-11)
 
 - Terminal and Slack alerts show the top three reasons per change plus a count, instead of every reason.
 - Colored output honors `FORCE_COLOR`, so CI logs can keep colors.
