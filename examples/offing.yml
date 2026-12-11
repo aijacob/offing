@@ -1,0 +1,31 @@
+# offing: see what your competitors change, before your customers do.
+# Docs: https://github.com/aijacob/offing
+
+settings:
+  respect_robots: true     # skip pages a site asks bots not to read
+  notify_on: medium        # low | medium | high
+  delay: 1500              # ms between requests to the same site
+
+ai:
+  # Uses ANTHROPIC_API_KEY (or OPENAI_API_KEY with provider: openai) when set.
+  provider: anthropic
+  context: "We are a <what you sell> for <who>. Our main rivals are <names>."
+
+watches:
+  # A pricing page: price, plan and offer changes are flagged as high.
+  - name: Acme pricing
+    competitor: Acme
+    url: https://example.com/pricing
+    selector: main          # optional: only watch this part of the page
+    exclude: [".testimonials", ".logo-wall"]
+
+  # A homepage: headline, CTA and positioning changes.
+  - name: Acme homepage
+    competitor: Acme
+    url: https://example.com/
+
+  # A sitemap: every new landing page, blog post or product they publish.
+  - name: Acme new pages
+    competitor: Acme
+    sitemap: https://example.com/sitemap.xml
+    filter: ["/blog/", "/solutions/", "/lp/"]

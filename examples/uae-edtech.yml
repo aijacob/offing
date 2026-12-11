@@ -1,0 +1,29 @@
+# Example: a Dubai education brand watching three rivals.
+settings:
+  notify_on: medium
+  delay: 2000
+
+ai:
+  provider: anthropic
+  context: "We run STEM, robotics and game design courses for ages 5 to 21 in Dubai. We compete on hands-on labs and term-based pricing for schools."
+
+watches:
+  - name: Rival A courses
+    competitor: Rival A
+    url: https://example-rival-a.ae/courses
+    selector: main
+    ignore: ["/\\d+ students enrolled/"]
+
+  - name: Rival A homepage
+    competitor: Rival A
+    url: https://example-rival-a.ae/
+
+  - name: Rival A new pages
+    competitor: Rival A
+    sitemap: https://example-rival-a.ae/sitemap.xml
+    filter: ["/courses/", "/camps/", "/events/"]
+
+  - name: Rival B camps
+    competitor: Rival B
+    url: https://example-rival-b.com/winter-camp
+    render: true          # built with JavaScript

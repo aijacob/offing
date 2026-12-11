@@ -1,0 +1,23 @@
+{
+  "name": "offing",
+  "version": "1.0.0",
+  "description": "See what your competitors change, before your customers do. Watches pricing, headlines, offers, CTAs, tracking pixels and new pages, then reports what moved and why it matters.",
+  "type": "module",
+  "bin": { "offing": "bin/offing.js" },
+  "main": "src/index.js",
+  "exports": { ".": "./src/index.js" },
+  "files": ["bin", "src", "skills", "README.md", "LICENSE", "CHANGELOG.md"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "lint": "node --check bin/offing.js && for f in src/*.js; do node --check $f || exit 1; done"
+  },
+  "keywords": ["competitor-monitoring", "competitive-intelligence", "marketing", "pricing", "change-detection", "website-monitor", "github-action", "claude-skill", "seo", "growth"],
+  "author": "Athul Iyju Jacob (https://athuliyjujacob.com)",
+  "license": "MIT",
+  "homepage": "https://github.com/aijacob/offing#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/aijacob/offing.git" },
+  "bugs": { "url": "https://github.com/aijacob/offing/issues" },
+  "peerDependencies": { "playwright": ">=1.40" },
+  "peerDependenciesMeta": { "playwright": { "optional": true } }
+}

@@ -1,0 +1,128 @@
+name: offing competitor watch
+description: See what your competitors change, before your customers do. Pricing, headlines, offers, CTAs, pixels and new pages, reported daily.
+author: Athul Iyju Jacob
+
+branding:
+  icon: sunrise
+  color: gray-dark
+
+inputs:
+  config:
+    description: Path to the offing config file.
+    default: offing.yml
+  only:
+    description: Comma-separated watch names, ids or competitors to check. Empty checks everything.
+    default: ""
+  anthropic-api-key:
+    description: Optional. Adds an AI briefing written by Claude (what changed, why it matters, what to do).
+    default: ""
+  openai-api-key:
+    description: Optional. Use with ai.provider openai and ai.model in the config.
+    default: ""
+  slack-webhook:
+    description: Optional. Slack incoming webhook URL for alerts.
+    default: ""
+  webhook-url:
+    description: Optional. Any URL that should receive a JSON payload (Zapier, Make, n8n).
+    default: ""
+  open-issue:
+    description: Open a GitHub issue when changes reach settings.notify_on.
+    default: "true"
+  commit:
+    description: Commit updated snapshots back to the repository so git history records every change.
+    default: "true"
+  commit-message:
+    description: Commit message for snapshot updates.
+    default: "offing: update competitor snapshots"
+  fail-on:
+    description: Fail the job when a change of this level appears (low, medium or high). Empty never fails on changes.
+    default: ""
+  render:
+    description: Install Playwright so watches with render true can read JavaScript-heavy pages.
+    default: "false"
+  github-token:
+    description: Token used to open issues.
+    default: ${{ github.token }}
+
+outputs:
+  changed:
+    description: Number of watches that changed.
+    value: ${{ steps.check.outputs.changed }}
+  severity:
+    description: Highest change level in this run (none, low, medium, high).
+    value: ${{ steps.check.outputs.severity }}
+  errors:
+    description: Number of watches that could not be checked.
+    value: ${{ steps.check.outputs.errors }}
+  issue-url:
+    description: URL of the issue opened for this run, if any.
+    value: ${{ steps.check.outputs.issue-url }}
+  report:
+    description: Path to the Markdown report.
+    value: ${{ steps.check.outputs.report }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 20
+
+    - name: Install Playwright
+      if: inputs.render == 'true'
+      shell: bash
+      run: |
+        npm install --no-save --no-audit --no-fund --prefix "$GITHUB_ACTION_PATH" playwright
+        "$GITHUB_ACTION_PATH/node_modules/.bin/playwright" install --with-deps chromium
+
+    - name: Check competitors
+      id: check
+      shell: bash
+      env:
+        INPUT_CONFIG: ${{ inputs.config }}
+        INPUT_ONLY: ${{ inputs.only }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        ANTHROPIC_API_KEY: ${{ inputs.anthropic-api-key }}
+        OPENAI_API_KEY: ${{ inputs.openai-api-key }}
+        OFFING_SLACK_WEBHOOK: ${{ inputs.slack-webhook }}
+        OFFING_WEBHOOK_URL: ${{ inputs.webhook-url }}
+        OFFING_GITHUB_ISSUE: ${{ inputs.open-issue }}
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+        OFFING_REPORT_URL: ${{ github.server_url }}/${{ github.repository }}/blob/${{ github.ref_name }}/.offing/REPORT.md
+      run: |
+        args=(check --config "$INPUT_CONFIG")
+        [ -n "$INPUT_ONLY" ] && args+=(--only "$INPUT_ONLY")
+        [ -n "$INPUT_FAIL_ON" ] && args+=(--fail-on "$INPUT_FAIL_ON")
+        set +e
+        node "$GITHUB_ACTION_PATH/bin/offing.js" "${args[@]}"
+        code=$?
+        set -e
+        echo "exit-code=$code" >> "$GITHUB_OUTPUT"
+
+    - name: Commit snapshots
+      if: inputs.commit == 'true'
+      shell: bash
+      env:
+        INPUT_MESSAGE: ${{ inputs.commit-message }}
+        INPUT_CONFIG: ${{ inputs.config }}
+      run: |
+        store=$(node -e "import('$GITHUB_ACTION_PATH/src/config.js').then(m=>{try{console.log(m.loadConfig(process.env.INPUT_CONFIG||'offing.yml').settings.store)}catch{console.log('.offing')}})")
+        if [ -z "$(git status --porcelain -- "$store")" ]; then
+          echo "No snapshot changes to commit."
+          exit 0
+        fi
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git add -- "$store"
+        git commit -m "$INPUT_MESSAGE" --quiet
+        for i in 1 2 3; do
+          if git push --quiet; then exit 0; fi
+          git pull --rebase --quiet || true
+        done
+        echo "::warning::offing could not push snapshot updates. Give the workflow 'contents: write' permission."
+
+    - name: Result
+      shell: bash
+      env:
+        CODE: ${{ steps.check.outputs.exit-code }}
+      run: exit "${CODE:-0}"
