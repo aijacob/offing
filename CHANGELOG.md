@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The license is now Apache 2.0 instead of MIT, with a NOTICE file that credits Athul Iyju Jacob. Versions already released stay under MIT.
+
 ## 1.0.1 (2026-12-11)
 
 - Terminal and Slack alerts show the top three reasons per change plus a count, instead of every reason.

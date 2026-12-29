@@ -11,7 +11,7 @@
   <a href="https://github.com/aijacob/offing/actions/workflows/ci.yml"><img src="https://github.com/aijacob/offing/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/marketplace/actions/offing-competitor-watch"><img src="https://img.shields.io/badge/Marketplace-offing-0E1A2B?logo=github" alt="GitHub Marketplace"></a>
   <img src="https://img.shields.io/badge/dependencies-0-B08A4E" alt="Zero dependencies">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0E1A2B" alt="MIT license"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache_2.0-0E1A2B" alt="Apache 2.0 license"></a>
 </p>
 
 <p align="center">
@@ -240,4 +240,10 @@ npm run lint
 
 ## License
 
-MIT © [Athul Iyju Jacob](https://athuliyjujacob.com)
+Apache 2.0 © [Athul Iyju Jacob](https://athuliyjujacob.com)
+
+**Using offing in your own project?** If you share it or something built on it, keep the [NOTICE](https://github.com/aijacob/offing/blob/main/NOTICE) file with it, as the license asks. A visible credit is optional and always welcome:
+
+```md
+[![Made with offing](https://img.shields.io/badge/made_with-offing-0E1A2B)](https://github.com/aijacob/offing)
+```
